@@ -1,3 +1,6 @@
+# JayLang
+JayLang is a modern programming language for the JVM designed to make Java-style development more concise, readable, and expressive without giving up interoperability. It compiles to JVM bytecode, works alongside Java code, and supports object-oriented, functional, concurrent, networking, database, and GUI programming with a cleaner syntax.
+
 # JayLang 0.13.2
 
 JayLang 0.13.2 is the GitHub release-preparation update for the fully native JayLang compiler toolchain. It preserves the verified v0.13.1 compiler/runtime behavior while adding the licensing, notices, release automation, contribution guidance, and repository structure expected for a public source release.
