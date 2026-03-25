@@ -21,7 +21,7 @@ jobs:
       - name: Package distribution
         run: ./dist.sh
       - name: Upload dist artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jaylang-dist
           path: jaylang-0.13.2-dist.zip
