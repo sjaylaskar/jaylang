@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# Copyright Reserved - <a href=https://in.linkedin.com/in/subhajoylaskar>Subhajoy Laskar</a>.
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+JAR_FILE="$ROOT_DIR/lib/jaylang-all.jar"
+if [ ! -f "$JAR_FILE" ]; then
+  JAR_FILE="$ROOT_DIR/lib/jaylang.jar"
+fi
+exec java "-Djaylang.home=$ROOT_DIR" -jar "$JAR_FILE" compile "$@"

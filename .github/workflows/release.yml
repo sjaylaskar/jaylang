@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: ./build.sh
+      - name: Smoke test
+        run: ./smoke_test.sh
+      - name: Package distribution
+        run: ./dist.sh
+      - name: Create source archive
+        run: |
+          git archive --prefix=jaylang/ --format=zip --output=jaylang-0.13.2-source.zip HEAD
+      - name: Generate checksums
+        run: |
+          sha256sum jaylang-0.13.2-dist.zip jaylang-0.13.2-source.zip lib/jaylang.jar lib/jaylang-all.jar > SHA256SUMS
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            jaylang-0.13.2-dist.zip
+            jaylang-0.13.2-source.zip
+            lib/jaylang.jar
+            lib/jaylang-all.jar
+            SHA256SUMS
+          generate_release_notes: true

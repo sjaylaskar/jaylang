@@ -1,0 +1,5 @@
+Main-Class: jaylang.cli.Main
+Class-Path: asm-standalone.jar
+Implementation-Title: JayLang
+Implementation-Version: 0.13.2
+Implementation-Vendor: Subhajoy Laskar

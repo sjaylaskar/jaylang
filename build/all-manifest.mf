@@ -1,0 +1,4 @@
+Main-Class: jaylang.cli.Main
+Implementation-Title: JayLang
+Implementation-Version: 0.13.2
+Implementation-Vendor: Subhajoy Laskar

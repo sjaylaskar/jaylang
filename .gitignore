@@ -1,0 +1,20 @@
+# Ignore stray compiled classes outside the packaged build and module trees
+*.class
+!/build/
+!/build/**
+!/mods/
+!/mods/**
+
+# JVM / IDE / OS
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temp files
+/tmp/
+/out/
+/release/

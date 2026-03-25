@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: ./build.sh
+      - name: Smoke test
+        run: ./smoke_test.sh
+      - name: Package distribution
+        run: ./dist.sh
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jaylang-dist
+          path: jaylang-0.13.2-dist.zip
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        shell: bash
+        run: ./build.sh
+      - name: Windows launcher smoke
+        shell: cmd
+        run: scripts\ci\windows-smoke.cmd
